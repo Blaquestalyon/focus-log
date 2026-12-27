@@ -154,3 +154,8 @@ Same behavior, same look, same checks. Dependencies unchanged (installed from th
 - **Sign-in becomes a welcome screen:** the owner's feature image (`public/brand/welcome.webp`) sits beside the sign-in card from 1024px and above it on smaller screens. The card's heading is now "Welcome back" / "Sign in to your personal workspace." (was "Focus Log" / "Sign in to your timer."), because the art already carries the name. `/brand/` is added to the public paths so the image loads before sign-in.
 - **Not changed:** the two emails keep their navy-to-blue header band; no screen layout, label (other than the sign-in heading), behaviour or data changed.
 - *Checked:* the token lint adds no raw values (it still reports only the existing `form.tsx:93`), `tsc` and `npm test` (39) pass, `npm run build` passes; contrast re-measured for every text colour on every surface (all AA); the welcome screen at 375, 800 and 1440px; Timer, Reports, History and Settings at 1440px and Timer at 375px, on local sample data.
+
+## 2026-12-27 — Next.js 15.5.31 for published security advisories
+
+- **`next` 15.5.28 → 15.5.31**, still pinned exactly.
+  *Why:* 15.5.28 is in range of the advisories Next.js published on 2026-12-15, five of them high, fixed in 15.5.31 (https://github.com/vercel/next.js/security/advisories). Which of them reach this app was not assessed. Checked: `npm run typecheck`, `npm test`, `npm run build`. `npm run lint` still reports only the three raw pixel values at `src/components/ui/form.tsx:93`.
