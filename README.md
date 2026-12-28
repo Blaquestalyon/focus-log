@@ -9,7 +9,7 @@ the way they are.
 
 ## Stack
 
-Next.js 15 (App Router) + React 19 + TypeScript, Tailwind CSS 4 with every design value in
+Next.js 16 (App Router) + React 19 + TypeScript, Tailwind CSS 4 with every design value in
 `src/styles/tokens.css`, Radix primitives, Supabase (Postgres + Auth), Postmark for email, the
 browser's built-in Web Push for pop-up alerts. One always-on web service; the scheduler runs inside it.
 

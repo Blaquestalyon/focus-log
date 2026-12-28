@@ -14,7 +14,7 @@ export async function userClient(): Promise<SupabaseClient> {
         try {
           for (const { name, value, options } of list) store.set(name, value, options);
         } catch {
-          /* called from a Server Component: the middleware refreshes cookies instead */
+          /* called from a Server Component: the proxy refreshes cookies instead */
         }
       },
     },

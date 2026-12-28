@@ -9,7 +9,7 @@ import { createServerClient } from '@supabase/ssr';
  */
 const PUBLIC_PAGES = ['/sign-in', '/set-password'];
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   if (pathname === '/api/health' || pathname === '/health') return NextResponse.next();
 
@@ -58,6 +58,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  runtime: 'nodejs',
   matcher: ['/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/|brand/).*)'],
 };

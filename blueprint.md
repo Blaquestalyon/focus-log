@@ -1381,8 +1381,8 @@ After any timer error the client refetches `GET /api/timer`. `FL_STOP_TOO_LONG` 
 
 **Conventions**
 - **Format:** JSON in and out (UTF-8). Timestamps are ISO 8601 UTC, and dates are `YYYY-MM-DD` local to the owner.
-- **Auth:** Supabase session cookies, refreshed by middleware. Every route except `/api/health`, `/health` and `/api/auth/*` requires a signed-in owner and answers `401 { "error": { "code": "UNAUTHENTICATED", "message": "Sign in to continue." } }` otherwise.
-- **Static files:** `/sw.js`, `/manifest.webmanifest` and `/icons/*` are served without sign-in (the middleware skips them) and are not API routes. `/sw.js` is sent with `Cache-Control: no-cache`.
+- **Auth:** Supabase session cookies, refreshed by the proxy (`src/proxy.ts`). Every route except `/api/health`, `/health` and `/api/auth/*` requires a signed-in owner and answers `401 { "error": { "code": "UNAUTHENTICATED", "message": "Sign in to continue." } }` otherwise.
+- **Static files:** `/sw.js`, `/manifest.webmanifest` and `/icons/*` are served without sign-in (the proxy skips them) and are not API routes. `/sw.js` is sent with `Cache-Control: no-cache`.
 - **Same-origin check:** non-GET routes reject an `Origin` that isn't `APP_URL` with `403 FORBIDDEN_ORIGIN`.
 - **Errors:** `{ "error": { "code": "<CODE>", "message": "<human copy from §6>", "field": "<optional field name>" } }`. Common codes:
   - 400 `VALIDATION`
@@ -1707,7 +1707,7 @@ A hosted push service such as OneSignal would add an account, a third-party scri
 
 | Layer | Choice | Why |
 |---|---|---|
-| Language / framework | **TypeScript + Next.js 15 (App Router) + React 19**, run with `next start` | One deployable for pages, API routes and the in-process scheduler; server-rendered auth redirects |
+| Language / framework | **TypeScript + Next.js 16 (App Router) + React 19**, run with `next start` | One deployable for pages, API routes and the in-process scheduler; server-rendered auth redirects |
 | Database & auth | **Supabase** (Postgres 15+, Supabase Auth), `@supabase/supabase-js` + `@supabase/ssr` | RLS, exclusion constraints for no-overlap, database-clock timer functions, built-in email/password auth |
 | Migrations | **Supabase CLI** (`supabase/migrations/*.sql`) | Versioned schema, RLS policies, functions and triggers in the repo |
 | Validation | **Zod** | One schema per request body, shared with the forms |

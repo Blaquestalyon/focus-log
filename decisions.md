@@ -159,3 +159,12 @@ Same behavior, same look, same checks. Dependencies unchanged (installed from th
 
 - **`next` 15.5.28 → 15.5.31**, still pinned exactly.
   *Why:* 15.5.28 is in range of the advisories Next.js published on 2026-12-15, five of them high, fixed in 15.5.31 (https://github.com/vercel/next.js/security/advisories). Which of them reach this app was not assessed. Checked: `npm run typecheck`, `npm test`, `npm run build`. `npm run lint` still reports only the three raw pixel values at `src/components/ui/form.tsx:93`.
+
+## 2026-12-28 — Next.js 16.5.3
+
+- **`next` 15.5.31 → 16.5.3**, still pinned exactly (Jay: "Yes, start").
+  *Why:* Next.js publishes security releases for version 15 only through 2027-01-31 (https://nextjs.org/support-policy).
+- **`src/middleware.ts` is now `src/proxy.ts`, and its function is `proxy`.** The rules in it are unchanged.
+  *Why:* version 16 renamed the file and deprecates the old name. `proxy` always runs on Node.js, so `runtime: 'nodejs'` is gone; setting it there is an error.
+- **`tsconfig.json`:** `jsx` is `react-jsx` and `.next/dev/types` is included. *Why:* version 16 requires the first, adds the second, and rewrites the file itself when they are missing.
+- **Older browsers:** version 16's default support starts at Safari 16.4 and Chrome 111 (it was Safari 12 and Chrome 64).
